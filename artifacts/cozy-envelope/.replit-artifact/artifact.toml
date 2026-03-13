@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "Cozy Envelope"
+version = "1.0.0"
+id = "artifacts/cozy-envelope"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+localPort = 23058
+name = "web"
+paths = ["/"]
+
+[services.development]
+run = "pnpm --filter @workspace/cozy-envelope run dev"
+
+[services.env]
+PORT = "23058"
+BASE_PATH = "/"
+
+[services.production]
+build = ["pnpm", "--filter", "@workspace/cozy-envelope", "run", "build"]
+publicDir = "artifacts/cozy-envelope/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
